@@ -1,5 +1,7 @@
 <div align="center"><h1>⚡ DAX / POWER BI — REVIEW SHEET</h1><img src="https://img.shields.io/badge/ASSET-PBIX-F2C811?style=for-the-badge&logo=powerbi"/> <img src="https://img.shields.io/badge/STATUS-INSPECTION%20REQUIRED-9B3A3A?style=for-the-badge"/></div>
 
+[**Read the one-page project report (PDF)**](docs/Project_Report.pdf)
+
 ## Review sequence
 ```mermaid
 sequenceDiagram
