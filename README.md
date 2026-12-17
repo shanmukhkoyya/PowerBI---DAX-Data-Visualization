@@ -1,39 +1,29 @@
-<div align="center"><h1>⚡ DAX / POWER BI — REVIEW SHEET</h1><img src="https://img.shields.io/badge/ASSET-PBIX-F2C811?style=for-the-badge&logo=powerbi"/> <img src="https://img.shields.io/badge/STATUS-INSPECTION%20REQUIRED-9B3A3A?style=for-the-badge"/></div>
+# Sales performance in Power BI
 
-[**Read the one-page project report (PDF)**](docs/Project_Report.pdf)
+[Project report (PDF)](docs/Project_Report.pdf) · [Power BI file](Power%20BI%20Assignment%20%E2%80%93%20DAX%20%26%20Data%20Visualization.pbix) · [Desktop test checklist](docs/TECHNICAL_REVIEW.md)
 
-## Review sequence
-```mermaid
-sequenceDiagram
- participant P as PBIX
- participant M as Model
- participant D as DAX
- participant V as Visuals
- P->>M: Inspect tables & relationships
- M->>D: Review measure definitions
- D->>V: Check filter context
- V->>P: Reconcile displayed results
-```
+## What the data shows
 
-## Technical test matrix
-| TEST AREA | REVIEW QUESTION | STATUS |
-|---|---|---|
-| Model | Are relationships valid? | To inspect |
-| Filter context | Do slicers change measures correctly? | To inspect |
-| Aggregation | Is SUM / AVERAGE / DISTINCTCOUNT suitable? | To inspect |
-| Time logic | Is the date table configured correctly? | To inspect |
-| Formatting | Are units and percentages consistent? | To inspect |
+The embedded order details contain **1,500 lines** with total sales of **431,502** and profit of **23,955**. That gives an overall margin of **5.55%**. This project uses the full embedded sample. The separate sales modelling project uses a smaller extract.
 
-## Artifact index
-- [Power BI file](Power%20BI%20Assignment%20%E2%80%93%20DAX%20%26%20Data%20Visualization.pbix)
-- [Technical review notes](docs/TECHNICAL_REVIEW.md)
-- [Conceptual project illustration](images/project-overview.svg)
+## Checks against the embedded data
 
-> The SVG is conceptual. A complete DAX inventory and verified screenshot gallery are not documented yet. Do not claim specific measure behaviour until the PBIX is inspected.
+These reference values were calculated with Pandas from tables extracted with PBIXRay. Use them to check the report with all filters cleared.
 
-## Reviewer sign-off
-- [ ] Inventory every measure and definition.
-- [ ] Check relationship cardinality.
-- [ ] Reconcile headline values to source data.
-- [ ] Test blank, zero and multi-select cases.
-- [ ] Capture genuine Power BI screenshots.
+| Measure | Reference value | How to check |
+|---|---:|---|
+| total | 1,500 | Count order lines, including repeated order IDs |
+| Average Profit Delhi | 43.31 | Join on Order ID, filter City to Delhi and average line profit |
+| Profit Margin | 5.55% | Divide total profit by total sales |
+| Minimum Target | 9,000 | Find the smallest value in the target column |
+| Year-to-Date (YTD) Sales | 158,800 | Sum sales in 2019 through the last order date in the sample |
+
+The model also lists an entry named `average profit`. Its expression was unavailable in the extracted metadata. Check the definition in Power BI Desktop before relying on it.
+
+## Model and report review
+
+The saved page contains five cards and eight supporting visuals. The model has two many-to-one date relationships and two many-to-many relationships. The Order ID relationship filters in both directions. The Category relationship between order details and sales targets filters in one direction.
+
+Before publishing a filtered result, compare category totals with the overall target and check that the same target is counted only once per month and category. In Power BI Desktop, test a year change, multiple categories and a selection with no sales. The reference values above do not verify interactive DAX behaviour.
+
+[Conceptual report illustration](images/project-overview.svg)
